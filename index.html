@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI面包店 - 定制你的专属美味</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🍞 AI面包店</h1>
+                <p>智能烘焙，定制美味</p>
+            </div>
+            <div class="cart-info">
+                <span class="cart-count">0</span> 件商品 | ¥<span class="cart-total">0</span>
+                <button class="cart-btn" onclick="toggleCart()">🛒 购物车</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="hero-section">
+                <h2>🎨 DIY你的专属面包</h2>
+                <p>选择面包类型、添加配料、定制独一无二的美食体验</p>
+            </div>
+
+            <!-- 特色推荐 -->
+            <section class="featured-section">
+                <h3>🌟 今日特色推荐</h3>
+                <div class="featured-items">
+                    <div class="featured-card">
+                        <div class="featured-icon">🏆</div>
+                        <h4>人气王</h4>
+                        <p>巧克力面包 + 巧克力豆 + 奶油</p>
+                        <span class="featured-price">¥22</span>
+                    </div>
+                    <div class="featured-card">
+                        <div class="featured-icon">💝</div>
+                        <h4>甜蜜恋人</h4>
+                        <p>原味面包 + 草莓 + 蜂蜜</p>
+                        <span class="featured-price">¥17</span>
+                    </div>
+                    <div class="featured-card">
+                        <div class="featured-icon">💪</div>
+                        <h4>健康达人</h4>
+                        <p>全麦面包 + 坚果 + 黄油</p>
+                        <span class="featured-price">¥17</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 制作流程 -->
+            <section class="process-section">
+                <h3>👨‍🍳 制作流程</h3>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>选择面包</h4>
+                            <p>选择你喜欢的基础面包类型</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>添加配料</h4>
+                            <p>自由搭配各种美味配料</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>预览效果</h4>
+                            <p>实时查看你的面包作品</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>加入购物车</h4>
+                            <p>完成定制，准备下单</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 季节限定 -->
+            <section class="seasonal-section">
+                <h3>🍂 季节限定</h3>
+                <div class="seasonal-items">
+                    <div class="seasonal-card autumn">
+                        <div class="seasonal-header">
+                            <span class="seasonal-badge">秋季限定</span>
+                            <div class="seasonal-icon">🍁</div>
+                        </div>
+                        <h4>桂花飘香面包</h4>
+                        <p>全麦面包配桂花蜜与烤南瓜籽，秋季的温暖味道</p>
+                        <div class="seasonal-ingredients">
+                            <span>全麦面包</span>
+                            <span>桂花蜜</span>
+                            <span>南瓜籽</span>
+                        </div>
+                        <div class="seasonal-price">¥28</div>
+                        <button class="seasonal-btn" onclick="addSeasonalItem('桂花飘香面包', 28)">立即订购</button>
+                    </div>
+                    <div class="seasonal-card winter">
+                        <div class="seasonal-header">
+                            <span class="seasonal-badge">冬季限定</span>
+                            <div class="seasonal-icon">❄️</div>
+                        </div>
+                        <h4>暖姜巧克力面包</h4>
+                        <p>巧克力面包配生姜奶油与热红酒果干，冬日的暖心选择</p>
+                        <div class="seasonal-ingredients">
+                            <span>巧克力面包</span>
+                            <span>生姜奶油</span>
+                            <span>热红酒果干</span>
+                        </div>
+                        <div class="seasonal-price">¥32</div>
+                        <button class="seasonal-btn" onclick="addSeasonalItem('暖姜巧克力面包', 32)">立即订购</button>
+                    </div>
+                    <div class="seasonal-card spring">
+                        <div class="seasonal-header">
+                            <span class="seasonal-badge">春季限定</span>
+                            <div class="seasonal-icon">🌸</div>
+                        </div>
+                        <h4>樱花草莓面包</h4>
+                        <p>原味面包配新鲜草莓与樱花奶油，春天的浪漫滋味</p>
+                        <div class="seasonal-ingredients">
+                            <span>原味面包</span>
+                            <span>新鲜草莓</span>
+                            <span>樱花奶油</span>
+                        </div>
+                        <div class="seasonal-price">¥26</div>
+                        <button class="seasonal-btn" onclick="addSeasonalItem('樱花草莓面包', 26)">立即订购</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 营养信息 -->
+            <section class="nutrition-section">
+                <h3>🥗 营养信息</h3>
+                <div class="nutrition-grid">
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">🌾</div>
+                        <h4>全麦面包</h4>
+                        <div class="nutrition-details">
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">热量</span>
+                                <span class="nutrition-value">220 kcal</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">蛋白质</span>
+                                <span class="nutrition-value">8g</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">纤维</span>
+                                <span class="nutrition-value">6g</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">脂肪</span>
+                                <span class="nutrition-value">3g</span>
+                            </div>
+                        </div>
+                        <div class="nutrition-badge">高纤维</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">🍫</div>
+                        <h4>巧克力面包</h4>
+                        <div class="nutrition-details">
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">热量</span>
+                                <span class="nutrition-value">280 kcal</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">蛋白质</span>
+                                <span class="nutrition-value">6g</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">纤维</span>
+                                <span class="nutrition-value">3g</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">脂肪</span>
+                                <span class="nutrition-value">12g</span>
+                            </div>
+                        </div>
+                        <div class="nutrition-badge">能量补充</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">🥐</div>
+                        <h4>经典原味面包</h4>
+                        <div class="nutrition-details">
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">热量</span>
+                                <span class="nutrition-value">200 kcal</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">蛋白质</span>
+                                <span class="nutrition-value">7g</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">纤维</span>
+                                <span class="nutrition-value">2g</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span class="nutrition-label">脂肪</span>
+                                <span class="nutrition-value">2g</span>
+                            </div>
+                        </div>
+                        <div class="nutrition-badge">经典选择</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 会员福利 -->
+            <section class="membership-section">
+                <h3>👑 会员福利</h3>
+                <div class="membership-content">
+                    <div class="membership-tiers">
+                        <div class="tier-card bronze">
+                            <div class="tier-header">
+                                <div class="tier-icon">🥉</div>
+                                <h4>青铜会员</h4>
+                                <p class="tier-price">消费满 ¥100</p>
+                            </div>
+                            <ul class="tier-benefits">
+                                <li>✨ 9.5折优惠</li>
+                                <li>🎂 生日当天免费面包</li>
+                                <li>📱 新品优先体验</li>
+                            </ul>
+                            <button class="tier-btn">立即升级</button>
+                        </div>
+                        <div class="tier-card silver">
+                            <div class="tier-header">
+                                <div class="tier-icon">🥈</div>
+                                <h4>白银会员</h4>
+                                <p class="tier-price">消费满 ¥300</p>
+                            </div>
+                            <ul class="tier-benefits">
+                                <li>✨ 9折优惠</li>
+                                <li>🎂 生日当月8折</li>
+                                <li>📱 新品免费试吃</li>
+                                <li>🎁 专属礼品包装</li>
+                            </ul>
+                            <button class="tier-btn">立即升级</button>
+                        </div>
+                        <div class="tier-card gold">
+                            <div class="tier-header">
+                                <div class="tier-icon">🥇</div>
+                                <h4>黄金会员</h4>
+                                <p class="tier-price">消费满 ¥800</p>
+                            </div>
+                            <ul class="tier-benefits">
+                                <li>✨ 8.5折优惠</li>
+                                <li>🎂 生日当月7折</li>
+                                <li>📱 专属定制服务</li>
+                                <li>🎁 豪华礼品套装</li>
+                                <li>👨‍🍳 烘焙课程优先</li>
+                            </ul>
+                            <button class="tier-btn">立即升级</button>
+                        </div>
+                    </div>
+                    <div class="membership-features">
+                        <h4>会员专享特权</h4>
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <span class="feature-emoji">🎯</span>
+                                <div>
+                                    <h5>积分累积</h5>
+                                    <p>每消费1元积1分，积分可兑换礼品</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-emoji">🎪</span>
+                                <div>
+                                    <h5>专属活动</h5>
+                                    <p>会员烘焙体验日、新品品鉴会</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-emoji">🚀</span>
+                                <div>
+                                    <h5>快速通道</h5>
+                                    <p>会员专享快速取餐通道</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-emoji">💝</span>
+                                <div>
+                                    <h5>节日福利</h5>
+                                    <p>重要节日专属优惠和礼品</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 烘焙故事 -->
+            <section class="story-section">
+                <h3>📖 烘焙故事</h3>
+                <div class="story-content">
+                    <div class="story-text">
+                        <h4>从田地到餐桌的温暖旅程</h4>
+                        <p>每一份面包都承载着我们对美食的热爱与执着。从清晨第一缕阳光洒在麦田开始，我们就精心挑选最优质的原料。我们的面粉来自有机农场，确保每一粒都饱含自然的香甜。</p>
+                        <p>在烘焙车间里，经验丰富的烘焙师们用传统手工艺结合现代技术，严格控制发酵时间和烘烤温度。我们相信，好的面包需要时间的沉淀，就像美好的生活需要用心的经营。</p>
+                        <p>每当看到顾客品尝面包时露出的满意笑容，这就是我们最大的动力。AI面包店不仅仅是制作美食的地方，更是传递温暖和幸福的港湾。</p>
+                        <div class="story-stats">
+                            <div class="story-stat">
+                                <span class="stat-number">15年</span>
+                                <span class="stat-desc">烘焙经验</span>
+                            </div>
+                            <div class="story-stat">
+                                <span class="stat-number">100+家</span>
+                                <span class="stat-desc">合作农场</span>
+                            </div>
+                            <div class="story-stat">
+                                <span class="stat-number">365天</span>
+                                <span class="stat-desc">新鲜烘焙</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-image">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">👨‍🍳</span>
+                            <p>用心烘焙每一天</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 用户评价 -->
+            <section class="reviews-section">
+                <h3>💬 顾客评价</h3>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"巧克力面包配上草莓，简直是天堂的味道！"</p>
+                        <div class="review-author">- 小美</div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"全麦面包很健康，坚果的口感超棒！"</p>
+                        <div class="review-author">- 健身达人小李</div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        <p>"DIY的过程很有趣，孩子很喜欢！"</p>
+                        <div class="review-author">- 妈妈王女士</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="bakery-workshop">
+                <div class="bread-selection">
+                    <h3>选择面包基础</h3>
+                    <div class="bread-options">
+                        <div class="bread-card" data-type="basic" data-price="12">
+                            <div class="bread-image basic-bread"></div>
+                            <h4>经典原味面包</h4>
+                            <p>¥12</p>
+                            <button class="select-btn" onclick="selectBread('basic', 12)">选择</button>
+                        </div>
+                        <div class="bread-card" data-type="chocolate" data-price="15">
+                            <div class="bread-image chocolate-bread"></div>
+                            <h4>巧克力面包</h4>
+                            <p>¥15</p>
+                            <button class="select-btn" onclick="selectBread('chocolate', 15)">选择</button>
+                        </div>
+                        <div class="bread-card" data-type="wholewheat" data-price="14">
+                            <div class="bread-image wholewheat-bread"></div>
+                            <h4>全麦面包</h4>
+                            <p>¥14</p>
+                            <button class="select-btn" onclick="selectBread('wholewheat', 14)">选择</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toppings-section">
+                    <h3>添加配料</h3>
+                    <div class="toppings-grid">
+                        <div class="topping-item">
+                            <div class="topping-icon">🧈</div>
+                            <h4>黄油</h4>
+                            <p>¥2</p>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity('butter', -1)">-</button>
+                                <span id="butter-qty">0</span>
+                                <button onclick="changeQuantity('butter', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="topping-item">
+                            <div class="topping-icon">🍓</div>
+                            <h4>草莓</h4>
+                            <p>¥3</p>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity('strawberry', -1)">-</button>
+                                <span id="strawberry-qty">0</span>
+                                <button onclick="changeQuantity('strawberry', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="topping-item">
+                            <div class="topping-icon">🍫</div>
+                            <h4>巧克力豆</h4>
+                            <p>¥4</p>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity('chips', -1)">-</button>
+                                <span id="chips-qty">0</span>
+                                <button onclick="changeQuantity('chips', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="topping-item">
+                            <div class="topping-icon">🥜</div>
+                            <h4>坚果</h4>
+                            <p>¥3</p>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity('nuts', -1)">-</button>
+                                <span id="nuts-qty">0</span>
+                                <button onclick="changeQuantity('nuts', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="topping-item">
+                            <div class="topping-icon">🍯</div>
+                            <h4>蜂蜜</h4>
+                            <p>¥2</p>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity('honey', -1)">-</button>
+                                <span id="honey-qty">0</span>
+                                <button onclick="changeQuantity('honey', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="topping-item">
+                            <div class="topping-icon">🥛</div>
+                            <h4>奶油</h4>
+                            <p>¥3</p>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity('cream', -1)">-</button>
+                                <span id="cream-qty">0</span>
+                                <button onclick="changeQuantity('cream', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <h3>面包预览</h3>
+                    <div class="bread-preview" id="breadPreview">
+                        <div class="preview-base" id="previewBase"></div>
+                        <div class="preview-toppings" id="previewToppings"></div>
+                    </div>
+                    <div class="price-calculator">
+                        <div class="price-breakdown">
+                            <p>面包基础: ¥<span id="basePrice">0</span></p>
+                            <p>配料: ¥<span id="toppingsPrice">0</span></p>
+                            <p class="total-price">总计: ¥<span id="totalPrice">0</span></p>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart()">加入购物车</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-section" id="cartSection">
+                <h3>购物车</h3>
+                <div class="cart-items" id="cartItems">
+                    <p class="empty-cart">购物车是空的</p>
+                </div>
+            </div>
+
+            <!-- 关于我们 -->
+            <section class="about-section">
+                <h3>🏪 关于我们</h3>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h4>匠心烘焙，温暖人心</h4>
+                        <p>AI面包店不仅仅是一个面包店，更是您创意美食的天堂。我们精选优质原料，结合传统工艺与现代技术，为您带来独一无二的烘焙体验。</p>
+                        <div class="features">
+                            <div class="feature">
+                                <span class="feature-icon">🌾</span>
+                                <span>优质原料</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">👨‍🍳</span>
+                                <span>专业烘焙</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">💖</span>
+                                <span>用心服务</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">满意顾客</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">面包种类</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">星级好评</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 营业时间 -->
+            <section class="hours-section">
+                <h3>🕐 营业时间</h3>
+                <div class="hours-grid">
+                    <div class="hours-item">
+                        <div class="day">周一至周五</div>
+                        <div class="time">8:00 - 20:00</div>
+                    </div>
+                    <div class="hours-item">
+                        <div class="day">周六周日</div>
+                        <div class="time">9:00 - 21:00</div>
+                    </div>
+                    <div class="hours-item">
+                        <div class="day">节假日</div>
+                        <div class="time">9:00 - 18:00</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>📍 地址：美食街88号</p>
+                    <p>📞 电话：400-888-8888</p>
+                    <p>📧 邮箱：hello@bakery.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <p><a href="#featured">特色推荐</a></p>
+                    <p><a href="#bakery">DIY面包</a></p>
+                    <p><a href="#reviews">顾客评价</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>关注我们</h4>
+                    <p>📱 微信：AI面包店</p>
+                    <p>📷 小红书：@AI面包店</p>
+                    <p>🐦 微博：@AI面包店官方</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI面包店 - 用心制作每一份美味 🍞</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
